@@ -1,0 +1,1521 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:25px;
+
+background:linear-gradient(135deg,#FFF8E8,#FFECCF,#FFFDF9);
+
+overflow-x:hidden;
+
+}
+
+.background{
+
+position:fixed;
+
+inset:0;
+
+background:
+
+radial-gradient(circle at top,#ffffff90 0%,transparent 55%);
+
+z-index:-1;
+
+}
+
+.card{
+
+width:100%;
+
+max-width:430px;
+
+background:rgba(255,255,255,.95);
+
+backdrop-filter:blur(12px);
+
+padding:40px 30px;
+
+border-radius:30px;
+
+box-shadow:
+
+0 20px 50px rgba(0,0,0,.15);
+
+text-align:center;
+
+animation:fade .8s ease;
+
+}
+
+.logo{
+
+width:250px;
+
+max-width:100%;
+
+display:block;
+
+margin:auto;
+
+margin-bottom:15px;
+
+animation:logo .8s ease;
+
+}
+
+h1{
+
+font-size:32px;
+
+font-weight:700;
+
+color:#2D2D2D;
+
+}
+
+.tagline{
+
+margin-top:8px;
+
+margin-bottom:35px;
+
+color:#777;
+
+font-size:17px;
+
+}
+
+.btn{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:15px;
+
+text-decoration:none;
+
+padding:18px;
+
+margin-bottom:18px;
+
+border-radius:18px;
+
+font-weight:600;
+
+font-size:18px;
+
+color:white;
+
+transition:.3s;
+
+box-shadow:0 12px 25px rgba(0,0,0,.15);
+
+}
+
+.btn:hover{
+
+transform:translateY(-5px) scale(1.02);
+
+}
+
+.btn i{
+
+font-size:24px;
+
+}
+
+.whatsapp{
+
+background:#25D366;
+
+}
+
+.maps{
+
+background:#EA4335;
+
+}
+
+.instagram{
+
+background:linear-gradient(
+45deg,
+#F58529,
+#DD2A7B,
+#8134AF,
+#515BD4
+);
+
+}
+.tiktok{
+
+background:#000;
+
+}
+
+.katalog {
+    background: white;
+    color: #d97706;
+    border: 2px solid #d97706;
+    font-weight: 600;
+}
+
+.katalog:hover {
+    background: #d97706;
+    color: white;
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(217, 119, 6, 0.25);
+}
+
+.profil {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: #FFF9F0;
+    border-radius: 15px;
+    border-left: 4px solid #d97706;
+}
+
+.profil h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2D2D2D;
+    margin-bottom: 8px;
+}
+
+.profil p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.qr-section {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: #FFF9F0;
+    border-radius: 15px;
+    border: 2px dashed #d97706;
+}
+
+.qr-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #d97706;
+    margin-bottom: 10px;
+}
+
+#qrcode {
+    display: inline-block;
+    padding: 10px;
+    background: white;
+    border-radius: 10px;
+}
+
+.kategori-tab {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    background: #f0f0f0;
+    color: #555;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: .3s;
+    border: 2px solid transparent;
+}
+
+.tab-btn.active {
+    background: #d97706;
+    color: white;
+    border-color: #d97706;
+}
+
+.tab-btn:hover:not(.active) {
+    background: #e5e5e5;
+}
+
+.katalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.produk-card {
+    background: #FFF9F0;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #eee;
+    transition: .3s;
+}
+
+.produk-card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,.1);
+    transform: translateY(-3px);
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.card-action-form {
+    margin: 0;
+    flex: 1;
+}
+
+.card-action-form .btn {
+    width: 100%;
+    margin: 0;
+}
+
+.card-actions .btn {
+    flex: 1;
+    margin: 0;
+    text-align: center;
+    padding: 10px 15px;
+    font-size: 14px;
+    border-radius: 10px;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.4;
+    height: auto;
+    min-height: 42px;
+}
+
+.produk-foto {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.produk-nama {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2D2D2D;
+    margin-bottom: 5px;
+}
+
+.produk-berat {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 3px;
+}
+
+.produk-harga {
+    font-size: 18px;
+    font-weight: 700;
+    color: #d97706;
+    margin-bottom: 8px;
+}
+
+.produk-desc {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.btn.pesan {
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-block;
+    transition: .3s;
+}
+
+.btn.pesan:hover {
+    background: #12bd54;
+    transform: translateY(-2px);
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+.cart-table th, .cart-table td {
+    padding: 8px 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.cart-table th {
+    background: #FFF9F0;
+    color: #2D2D2D;
+    font-weight: 700;
+}
+
+.cart-total {
+    text-align: center;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #d97706;
+    background: #FFF9F0;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.cart-total-text {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #d97706;
+}
+
+.cart-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.qty-btn {
+    padding: 5px 12px;
+    background: #d97706;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.qty-btn:hover {
+    background: #b45309;
+}
+
+.hapus {
+    display: inline-block;
+    background: #EA4335;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    border: 2px solid #c0392b;
+    margin: 0;
+    box-shadow: none;
+    transition: .3s;
+}
+
+.hapus:hover {
+    background: #c0392b;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.checkout-form {
+    margin: 20px 0;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #2D2D2D;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    transition: .3s;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #d97706;
+    outline: none;
+}
+
+.booking-form {
+    margin: 20px 0;
+}
+
+.booking-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.booking-form select:focus {
+    border-color: #d97706;
+    outline: none;
+}
+
+.booking-summary {
+    text-align: center;
+    padding: 15px;
+    background: #FFF9F0;
+    border-radius: 15px;
+    border: 2px dashed #d97706;
+    margin: 15px 0;
+}
+
+.booking-summary p {
+    margin: 5px 0;
+    font-size: 15px;
+}
+
+.booking-summary p strong {
+    color: #d97706;
+}
+
+.booking-sukses {
+    text-align: center;
+    padding: 20px;
+    background: #FFF9F0;
+    border-radius: 15px;
+    border: 2px solid #25D366;
+    margin: 20px 0;
+}
+
+.booking-sukses i {
+    font-size: 48px;
+    color: #25D366;
+}
+
+.booking-sukses p {
+    margin: 10px 0;
+    color: #2D2D2D;
+    font-size: 16px;
+}
+
+.pos-card {
+    max-width: 900px;
+}
+
+.pos-search {
+    margin: 15px 0;
+}
+
+.pos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.pos-produk-card {
+    background: #FFF9F0;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+}
+
+.pos-produk-foto {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.pos-produk-nama {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2D2D2D;
+    margin: 3px 0;
+}
+
+.pos-produk-harga {
+    font-size: 14px;
+    color: #d97706;
+    font-weight: 600;
+}
+
+.pos-produk-berat {
+    font-size: 12px;
+    color: #777;
+}
+
+.pos-add {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.pos-add label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+}
+
+.pos-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+
+.pos-table th, .pos-table td {
+    padding: 8px 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.pos-table th {
+    background: #FFF9F0;
+    color: #2D2D2D;
+    font-weight: 700;
+}
+
+.pos-total {
+    text-align: center;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #d97706;
+    background: #FFF9F0;
+    border-radius: 10px;
+}
+
+.pos-payment {
+    margin-top: 15px;
+    padding: 15px;
+    background: #FFF9F0;
+    border-radius: 12px;
+    border: 2px dashed #d97706;
+}
+
+.pos-payment .form-group {
+    margin-bottom: 10px;
+}
+
+.pos-payment .form-group label {
+    display: block;
+    font-weight: 600;
+    color: #2D2D2D;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.pos-payment .form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.pos-payment .form-group input:focus {
+    border-color: #d97706;
+    outline: none;
+}
+
+.hapus-pos {
+    color: #EA4335;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.hapus-pos:hover {
+    text-decoration: underline;
+}
+
+.pesan-sukses {
+    text-align: center;
+    padding: 20px;
+    background: #FFF9F0;
+    border-radius: 15px;
+    border: 2px solid #25D366;
+    margin: 20px 0;
+}
+
+.pesan-sukses i {
+    font-size: 48px;
+    color: #25D366;
+}
+
+.pesan-sukses p {
+    margin: 10px 0;
+    color: #2D2D2D;
+    font-size: 16px;
+}
+
+.info{
+
+margin-top:10px;
+
+font-size:15px;
+
+color:#666;
+
+}
+
+.subnav{
+    margin-top:14px;
+    font-size:14px;
+    color:#999;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+}
+
+.subnav a{
+
+color:#d97706;
+
+text-decoration:none;
+
+font-weight:500;
+
+}
+
+.subnav a:hover{
+
+text-decoration:underline;
+
+}
+
+footer{
+
+margin-top:30px;
+
+font-size:13px;
+
+color:#999;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+@keyframes logo{
+
+from{
+
+opacity:0;
+
+transform:scale(.8);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+@media(max-width:480px){
+
+.card{
+
+padding:30px 22px;
+
+}
+
+.logo{
+
+width:200px;
+
+}
+
+h1{
+
+font-size:28px;
+
+}
+
+.btn{
+
+font-size:17px;
+
+padding:17px;
+
+}
+
+}
+
+.inventory-card {
+    max-width: 900px;
+}
+
+.inv-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.inv-stat-box {
+    background: #FFF9F0;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+.inv-stat-label {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.inv-stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2D2D2D;
+}
+
+.inv-stat-warned .inv-stat-value {
+    color: #EA4335;
+}
+
+.inv-message {
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.inv-message-success {
+    background: #E8F5E9;
+    color: #25D366;
+    border: 1px solid #25D366;
+}
+
+.inv-message-error {
+    background: #FFEBEE;
+    color: #EA4335;
+    border: 1px solid #EA4335;
+}
+
+.inv-ok {
+    color: #25D366;
+    font-weight: 600;
+}
+
+.inv-list {
+    margin: 10px 0;
+}
+
+.inv-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.inv-item-habis {
+    background: #FFEBEE;
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+
+.inv-item-rendah {
+    background: #FFF3E0;
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+
+.inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+
+.inv-table th, .inv-table td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.inv-table th {
+    background: #FFF9F0;
+    color: #2D2D2D;
+    font-weight: 700;
+}
+
+.badge-habis {
+    background: #EA4335;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-rendah {
+    background: #d97706;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-ok {
+    background: #25D366;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stok-habis {
+    color: #EA4335;
+    font-weight: 700;
+}
+
+.stok-rendah {
+    color: #d97706;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #2D2D2D;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #d97706;
+    outline: none;
+}
+
+h2 {
+    font-size: 18px;
+    color: #2D2D2D;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.subnav {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.subnav a {
+    color: #d97706;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.subnav a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #999;
+    font-size: 12px;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    color: #d97706;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* ===== LAPORAN PAGE SCOPED STYLES ===== */
+.laporan-page {
+    background: #F0F2F5;
+    min-height: 100vh;
+}
+
+.laporan-page .card {
+    max-width: 960px !important;
+    margin: 0 auto !important;
+    background: #FFFFFF !important;
+    border-radius: 16px !important;
+    padding: 0 !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06) !important;
+    text-align: left !important;
+    overflow: hidden !important;
+    border: none !important;
+}
+
+.laporan-page .logo {
+    width: 50px !important;
+    max-width: 50px !important;
+    display: block !important;
+    margin: 0 auto 15px !important;
+    animation: none !important;
+}
+
+.laporan-page .card h1 {
+    font-size: 26px !important;
+}
+
+.laporan-page .laporan-header {
+    background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 50%, #66BB6A 100%);
+    color: #FFFFFF;
+    padding: 30px 30px 25px;
+}
+
+.laporan-page .laporan-header .logo {
+    display: block;
+    margin: 0 auto 15px;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.laporan-page .laporan-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #FFFFFF;
+    text-align: center;
+    margin-bottom: 4px;
+    letter-spacing: 0.2px;
+}
+
+.laporan-page .laporan-subtitle {
+    text-align: center;
+    color: rgba(255,255,255,.85);
+    font-weight: 400;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.laporan-page .laporan-body {
+    padding: 25px 30px;
+}
+
+.laporan-page .laporan-filter {
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+    margin-bottom: 0;
+}
+
+.laporan-page .laporan-filter-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2E7D32;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.laporan-page .laporan-filter form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.laporan-page .laporan-filter .form-group {
+    margin-bottom: 0;
+    flex: 1;
+    min-width: 140px;
+}
+
+.laporan-page .laporan-filter .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.laporan-page .laporan-filter .form-group input,
+.laporan-page .laporan-filter .form-group select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #333;
+    background: #FAFAFA;
+    box-sizing: border-box;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.laporan-page .laporan-filter .form-group input:focus,
+.laporan-page .laporan-filter .form-group select:focus {
+    border-color: #4CAF50;
+    outline: none;
+    background: #FFFFFF;
+}
+
+.laporan-page .laporan-filter .btn-pesan {
+    background: #2E7D32;
+    color: #FFFFFF;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+
+.laporan-page .laporan-filter .btn-pesan:hover {
+    background: #1B5E20;
+}
+
+.laporan-page .laporan-filter .btn-pesan:active {
+    transform: scale(0.97);
+}
+
+.laporan-page .laporan-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.laporan-page .laporan-stat-box {
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.laporan-page .laporan-stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+}
+
+.laporan-page .laporan-stat-box.stat-pendapatan::before {
+    background: linear-gradient(90deg, #2E7D32, #4CAF50);
+}
+
+.laporan-page .laporan-stat-box.stat-uang::before {
+    background: linear-gradient(90deg, #1B5E20, #2E7D32);
+}
+
+.laporan-page .laporan-stat-box.stat-transaksi::before {
+    background: linear-gradient(90deg, #E65100, #EF6C00);
+}
+
+.laporan-page .laporan-stat-box.stat-produk::before {
+    background: linear-gradient(90deg, #F57F17, #F9A825);
+}
+
+.laporan-page .laporan-stat-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,.08);
+}
+
+.laporan-page .laporan-stat-label {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.laporan-page .laporan-stat-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #2D2D2D;
+}
+
+.laporan-page .laporan-period-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+    color: #2E7D32;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    border: 1px solid #C8E6C9;
+}
+
+.laporan-page .laporan-section-card {
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-top: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+
+.laporan-page .laporan-section-card h2 {
+    font-size: 17px;
+    color: #2E7D32;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #E8F5E9;
+    font-weight: 700;
+}
+
+.laporan-page .laporan-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #E0E0E0;
+}
+
+.laporan-page .laporan-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+.laporan-page .laporan-table th,
+.laporan-page .laporan-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #EEEEEE;
+    font-size: 14px;
+}
+
+.laporan-page .laporan-table thead th {
+    background: linear-gradient(135deg, #2E7D32, #4CAF50);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: none;
+}
+
+.laporan-page .laporan-table thead th:first-child {
+    border-radius: 8px 0 0 0;
+}
+
+.laporan-page .laporan-table thead th:last-child {
+    border-radius: 0 8px 0 0;
+}
+
+.laporan-page .laporan-table tbody tr {
+    background: #FFFFFF;
+}
+
+.laporan-page .laporan-table tbody tr:nth-child(even) {
+    background: #FAFAFA;
+}
+
+.laporan-page .laporan-table tbody tr:hover {
+    background: #E8F5E9;
+}
+
+.laporan-page .laporan-table tbody tr:last-child td:first-child {
+    border-radius: 0 0 0 8px;
+}
+
+.laporan-page .laporan-table tbody tr:last-child td:last-child {
+    border-radius: 0 0 8px 0;
+}
+
+.laporan-page .laporan-table td.text-right {
+    text-align: right;
+}
+
+.laporan-page .laporan-table td.text-center {
+    text-align: center;
+}
+
+.laporan-page .laporan-table .status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.laporan-page .laporan-table .status-selesai {
+    background: #E8F5E9;
+    color: #2E7D32;
+    border: 1px solid #C8E6C9;
+}
+
+.laporan-page .laporan-table .status-pos {
+    background: #E3F2FD;
+    color: #1565C0;
+    border: 1px solid #BBDEFB;
+}
+
+.laporan-page .laporan-table .status-booking {
+    background: #FFF3E0;
+    color: #E65100;
+    border: 1px solid #FFE0B2;
+}
+
+.laporan-page .laporan-kosong {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.laporan-page .laporan-keterangan {
+    margin-top: 24px;
+    padding: 18px 22px;
+    background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+    border-radius: 12px;
+    border-left: 5px solid #2E7D32;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.8;
+}
+
+.laporan-page .laporan-keterangan strong {
+    color: #1B5E20;
+}
+
+.laporan-page .laporan-keterangan em {
+    color: #2E7D32;
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* ===== LAPORAN FOOTER ===== */
+.laporan-page .card .subnav,
+.laporan-page .card footer {
+    padding: 15px 30px;
+    background: #FFFFFF;
+    border-top: 1px solid #E0E0E0;
+}
+
+.laporan-page .card .subnav a {
+    color: #2E7D32;
+}
+
+.laporan-page .card .subnav a:hover {
+    color: #1B5E20;
+}
+
+@media (max-width: 768px) {
+    .laporan-page {
+        padding: 10px 0;
+    }
+
+    .laporan-page .card {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .laporan-page .laporan-header {
+        padding: 20px 16px 18px;
+        border-radius: 0;
+    }
+
+    .laporan-page .laporan-header .logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .laporan-page .laporan-title {
+        font-size: 20px;
+    }
+
+    .laporan-page .laporan-subtitle {
+        font-size: 13px;
+    }
+
+    .laporan-page .laporan-body {
+        padding: 16px;
+    }
+
+    .laporan-page .laporan-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin: 16px 0;
+    }
+
+    .laporan-page .laporan-stat-box {
+        padding: 14px 12px;
+    }
+
+    .laporan-page .laporan-stat-value {
+        font-size: 20px;
+    }
+
+    .laporan-page .laporan-filter form {
+        flex-direction: column;
+    }
+
+    .laporan-page .laporan-filter .form-group {
+        min-width: 100%;
+    }
+
+    .laporan-page .laporan-filter .btn-pesan {
+        width: 100%;
+    }
+
+    .laporan-page .laporan-section-card {
+        padding: 14px 16px;
+    }
+
+    .laporan-page .laporan-section-card h2 {
+        font-size: 15px;
+    }
+
+    .laporan-page .laporan-table th,
+    .laporan-page .laporan-table td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .laporan-page .laporan-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .laporan-page .laporan-stat-value {
+        font-size: 22px;
+    }
+
+    .laporan-page .laporan-title {
+        font-size: 18px;
+    }
+
+    .laporan-page .laporan-keterangan {
+        font-size: 12px;
+        padding: 14px 16px;
+    }
+}
+
+/* ===== REMOVE OLD UNSCOPED LAPORAN CLASSES ===== */
+.laporan-card,
+.laporan-header,
+.laporan-title,
+.laporan-subtitle,
+.laporan-body,
+.laporan-filter,
+.laporan-filter-label,
+.laporan-stats,
+.laporan-stat-box,
+.laporan-stat-label,
+.laporan-stat-value,
+.laporan-period-badge,
+.laporan-section-card,
+.laporan-table,
+.laporan-table-wrapper,
+.laporan-keterangan,
+.laporan-kosong {
+    all: unset;
+}
