@@ -57,19 +57,8 @@ $kategori = ['mentah', 'matang'];
 <p class="produk-harga">Rp <?= number_format($p['harga'], 0, ',', '.') ?></p>
 <p class="produk-desc"><?= htmlspecialchars($p['deskripsi']) ?></p>
 <div class="card-actions">
-<?php if ($p['stok'] == 0): ?>
-<span class="badge-habis">Stok habis</span>
-<?php else: ?>
-<form method="POST" action="keranjang.php" class="card-action-form">
-<input type="hidden" name="produk_id" value="<?= $p['id'] ?>">
-<button type="submit" class="btn pesan">Pesan</button>
-</form>
-<a href="booking.php?produk_id=<?= $p['id'] ?>&qty=1" class="btn katalog">Booking</a>
-<?php endif; ?>
+<a href="https://wa.me/6287890844709" target="_blank" rel="noopener" class="btn pesan"><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</a>
 </div>
-<?php if ($p['stok'] > 0 && $p['stok'] <= 5): ?>
-<p class="badge-rendah" style="text-align:center;margin-top:5px;">Stok menipis (<?= $p['stok'] ?>)</p>
-<?php endif; ?>
 </div>
 <?php endforeach; ?>
 <?php endif; ?>

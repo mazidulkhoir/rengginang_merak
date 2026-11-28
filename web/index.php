@@ -66,10 +66,7 @@ var qr = new QRCode(document.getElementById("qrcode"), {
 </div>
 <div class="subnav">
 <a href="katalog.php">Katalog</a> &middot;
-<a href="keranjang.php">Keranjang</a> &middot;
-<a href="pos.php">POS</a> &middot;
-<a href="inventory.php">Inventory</a> &middot;
-<a href="laporan.php">Laporan</a>
+<a href="admin/login.php">Admin</a>
 </div>
 <footer>
 © 2026 Rengginang Merak

@@ -1,4 +1,12 @@
 <?php
+require_once __DIR__ . '/admin/auth.php';
+
+// Halaman internal: wajib sesi admin (RMAdminSession).
+if (!admin_sudah_masuk()) {
+    header('Location: admin/login.php');
+    exit;
+}
+
 require_once __DIR__ . '/config/koneksi.php';
 
 $total_produk = $pdo->query("SELECT COUNT(*) FROM produk WHERE aktif = 1")->fetchColumn();
@@ -57,7 +65,6 @@ $stok_habis = $pdo->query("SELECT id, nama, stok FROM produk WHERE aktif = 1 AND
 <div class="inv-item inv-item-habis">
 <span><?= htmlspecialchars($s['nama']) ?></span>
 <strong>Stok: 0</strong>
-<a href="stok_produk.php" class="btn pesan" style="padding:5px 10px;font-size:12px;">Isi Stok</a>
 </div>
 <?php endforeach; ?>
 </div>
@@ -72,7 +79,6 @@ $stok_habis = $pdo->query("SELECT id, nama, stok FROM produk WHERE aktif = 1 AND
 <div class="inv-item inv-item-rendah">
 <span><?= htmlspecialchars($s['nama']) ?></span>
 <strong>Stok: <?= $s['stok'] ?></strong>
-<a href="stok_produk.php" class="btn pesan" style="padding:5px 10px;font-size:12px;">Isi Stok</a>
 </div>
 <?php endforeach; ?>
 </div>
@@ -80,9 +86,8 @@ $stok_habis = $pdo->query("SELECT id, nama, stok FROM produk WHERE aktif = 1 AND
 
 <div class="subnav">
 <a href="inventory.php">Dashboard</a> &middot;
-<a href="stok_produk.php">Stok Produk</a> &middot;
-<a href="bahan_baku.php">Bahan Baku</a> &middot;
-<a href="stok_log.php">Histori</a>
+<a href="admin/stok_bahan_baku.php">Bahan Baku</a> &middot;
+<a href="admin/stok_log.php">Histori</a>
 </div>
 <footer>© 2026 Rengginang Merak</footer>
 </div>

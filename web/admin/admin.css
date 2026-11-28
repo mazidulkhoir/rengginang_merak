@@ -1,0 +1,894 @@
+/* ============================================================
+   Rengginang Merak â€” Admin UI
+   Palet: sidebar navy/charcoal, konten abu-abu sangat muda,
+   kartu putih, aksen teal/hijau. Tanpa gradient berlebihan.
+   Nama kelas lama dipertahankan agar template tidak perlu
+   ditulis ulang.
+   ============================================================ */
+
+:root {
+    --rm-sidebar-bg: #1f2937;
+    --rm-sidebar-bg2: #111827;
+    --rm-sidebar-text: #cbd5e1;
+    --rm-accent: #0d9488;
+    --rm-accent-dark: #0f766e;
+    --rm-bg: #f4f6f8;
+    --rm-card: #ffffff;
+    --rm-text: #1f2937;
+    --rm-muted: #64748b;
+    --rm-line: #e5e7eb;
+    --rm-success: #16a34a;
+    --rm-success-bg: #ecfdf5;
+    --rm-danger: #dc2626;
+    --rm-danger-bg: #fef2f2;
+    --rm-warn: #b45309;
+    --rm-warn-bg: #fffbeb;
+    --rm-info: #1d4ed8;
+    --rm-info-bg: #eff6ff;
+    --rm-radius: 10px;
+    --rm-shadow: 0 1px 2px rgba(17, 24, 39, 0.05), 0 4px 14px rgba(17, 24, 39, 0.06);
+}
+
+body {
+    background: var(--rm-bg);
+    color: var(--rm-text);
+    overflow-x: hidden;
+}
+
+/* ---------- Layout ---------- */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 248px;
+    background: var(--rm-sidebar-bg);
+    color: var(--rm-sidebar-text);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-shrink: 0;
+    z-index: 30;
+}
+
+.admin-sidebar .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-sidebar .brand img {
+    height: 38px;
+    width: auto;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 3px;
+}
+
+.admin-sidebar .brand span {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.25;
+    color: #ffffff;
+}
+
+.admin-nav {
+    list-style: none;
+    margin: 0;
+    padding: 10px 8px 18px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Label kelompok menu */
+.admin-nav-group {
+    margin: 14px 0 4px;
+    padding: 0 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.admin-nav-group:first-child {
+    margin-top: 4px;
+}
+
+.admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    color: var(--rm-sidebar-text);
+    text-decoration: none;
+    font-size: 13.5px;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav a i {
+    width: 18px;
+    text-align: center;
+    font-size: 14px;
+    color: #94a3b8;
+    transition: color 0.15s ease;
+}
+
+.admin-nav a:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+
+.admin-nav a:hover i {
+    color: #cbd5e1;
+}
+
+.admin-nav a.active {
+    background: var(--rm-accent);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.admin-nav a.active i {
+    color: #ffffff;
+}
+
+.admin-sidebar .logout {
+    padding: 12px 18px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-sidebar .logout a {
+    color: #fca5a5;
+    text-decoration: none;
+    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-sidebar .logout a:hover {
+    color: #fecaca;
+}
+
+/* Tombol hamburger (mobile) */
+.admin-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--rm-line);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--rm-text);
+    font-size: 17px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.admin-menu-toggle:focus-visible {
+    outline: 2px solid var(--rm-accent);
+    outline-offset: 2px;
+}
+
+.admin-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--rm-line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.admin-topbar h1 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--rm-text);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-topbar .user {
+    font-size: 13.5px;
+    color: var(--rm-muted);
+    white-space: nowrap;
+}
+
+.admin-topbar .user i {
+    margin-right: 4px;
+    color: var(--rm-accent);
+}
+
+.admin-content {
+    padding: 22px 24px;
+    flex: 1;
+}
+
+.admin-footer {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+    padding: 14px;
+    border-top: 1px solid var(--rm-line);
+    background: #ffffff;
+}
+
+/* ---------- Kartu statistik ---------- */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.admin-stat {
+    background: var(--rm-card);
+    border-radius: var(--rm-radius);
+    padding: 16px 18px;
+    box-shadow: var(--rm-shadow);
+    border: 1px solid var(--rm-line);
+}
+
+.admin-stat .label {
+    font-size: 12.5px;
+    color: var(--rm-muted);
+    margin: 0 0 6px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.admin-stat .value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--rm-text);
+    margin: 0;
+    line-height: 1.1;
+}
+
+.admin-stat .hint {
+    font-size: 12px;
+    color: var(--rm-muted);
+    margin: 4px 0 0;
+}
+
+.admin-stat.teal {
+    border-left: 3px solid var(--rm-accent);
+}
+
+.admin-stat.warn {
+    border-left: 3px solid var(--rm-warn);
+}
+
+.admin-stat.danger {
+    border-left: 3px solid var(--rm-danger);
+}
+
+.admin-stat.warn .value {
+    color: var(--rm-warn);
+}
+
+.admin-stat.danger .value {
+    color: var(--rm-danger);
+}
+
+/* ---------- Kartu umum ---------- */
+.admin-card {
+    background: var(--rm-card);
+    border-radius: var(--rm-radius);
+    padding: 20px;
+    box-shadow: var(--rm-shadow);
+    border: 1px solid var(--rm-line);
+    margin-bottom: 20px;
+}
+
+.admin-card h2 {
+    font-size: 15.5px;
+    font-weight: 600;
+    margin: 0 0 14px;
+    color: var(--rm-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-card h2 i {
+    color: var(--rm-accent);
+    font-size: 14px;
+}
+
+.admin-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 20px 0 8px;
+    color: var(--rm-text);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.admin-card h3 i {
+    color: var(--rm-accent);
+    font-size: 13px;
+}
+
+.admin-muted {
+    color: var(--rm-muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+/* ---------- Tabel ---------- */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--rm-line);
+    vertical-align: top;
+}
+
+.admin-table th {
+    background: #f8fafc;
+    color: var(--rm-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--rm-line);
+    white-space: nowrap;
+}
+
+.admin-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table .text-center {
+    text-align: center;
+}
+
+.admin-table .text-right {
+    text-align: right;
+}
+
+.admin-table tfoot td {
+    background: #f8fafc;
+    border-top: 2px solid var(--rm-line);
+    border-bottom: none;
+    font-weight: 600;
+}
+
+.table-sticky-header {
+    background: #f8fafc;
+    position: sticky;
+    top: 0;
+}
+
+/* ---------- Pesan / alert ---------- */
+.admin-alert {
+    padding: 11px 14px;
+    border-radius: var(--rm-radius);
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    border: 1px solid;
+}
+
+.admin-alert-error {
+    background: var(--rm-danger-bg);
+    color: var(--rm-danger);
+    border-color: #fecaca;
+}
+
+.admin-alert-success {
+    background: var(--rm-success-bg);
+    color: #15803d;
+    border-color: #a7f3d0;
+}
+
+.admin-alert-info {
+    background: var(--rm-warn-bg);
+    color: var(--rm-warn);
+    border-color: #fde68a;
+}
+
+/* ---------- Badge ---------- */
+.admin-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-badge-habis {
+    background: var(--rm-danger-bg);
+    color: var(--rm-danger);
+}
+
+.admin-badge-menipis {
+    background: var(--rm-warn-bg);
+    color: var(--rm-warn);
+}
+
+.admin-badge-ok {
+    background: var(--rm-success-bg);
+    color: #15803d;
+}
+
+.admin-badge-netral {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.admin-badge-info {
+    background: var(--rm-info-bg);
+    color: var(--rm-info);
+}
+
+/* ---------- Form umum ---------- */
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label,
+.admin-form label {
+    display: block;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--rm-text);
+    margin-bottom: 5px;
+}
+
+.admin-form input:not([type=checkbox]):not([type=radio]),
+.admin-form select,
+.admin-form textarea,
+.form-group input:not([type=checkbox]):not([type=radio]),
+.form-group select,
+.form-group textarea,
+.admin-table input:not([type=checkbox]):not([type=radio]),
+.admin-table select,
+.admin-table textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--rm-line);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--rm-text);
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus,
+.admin-table input:focus,
+.admin-table select:focus,
+.admin-table textarea:focus {
+    border-color: var(--rm-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.admin-error-text {
+    color: var(--rm-danger);
+    font-size: 12.5px;
+    margin: 5px 0 0;
+}
+
+/* Sel header pada tabel form (tanpa tampilan head kolom biasa) */
+.admin-form-form {
+    max-width: 760px;
+}
+
+.admin-form th {
+    background: transparent;
+    border-bottom: 1px solid var(--rm-line);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--rm-muted);
+    white-space: nowrap;
+    width: 210px;
+    text-align: left;
+}
+
+.admin-form td {
+    background: #ffffff;
+    border-bottom: 1px solid var(--rm-line);
+}
+
+/* ---------- Filter ---------- */
+.admin-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.admin-filter-input {
+    flex: 1 1 190px;
+    max-width: 300px;
+    padding: 9px 11px;
+    border: 1px solid var(--rm-line);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13.5px;
+}
+
+.admin-filter-input:focus,
+.admin-filter-select:focus {
+    border-color: var(--rm-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.admin-filter-select {
+    padding: 9px 11px;
+    border: 1px solid var(--rm-line);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13.5px;
+    background: #ffffff;
+    color: var(--rm-text);
+}
+
+/* ---------- Tombol ---------- */
+.admin-wrapper .btn,
+.admin-login-box .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    font-family: inherit;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    line-height: 1.35;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Primary (kelas lama .pesan) */
+.admin-wrapper .btn.pesan {
+    background: var(--rm-accent);
+    color: #ffffff;
+}
+
+.admin-wrapper .btn.pesan:hover {
+    background: var(--rm-accent-dark);
+    color: #ffffff;
+}
+
+/* Secondary (kelas lama .katalog) */
+.admin-wrapper .btn.katalog {
+    background: #ffffff;
+    color: var(--rm-text);
+    border-color: var(--rm-line);
+}
+
+.admin-wrapper .btn.katalog:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: var(--rm-text);
+}
+
+/* Danger (kelas lama .hapus-pos) */
+.admin-wrapper .hapus-pos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    font-family: inherit;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    line-height: 1.35;
+    background: #ffffff;
+    color: var(--rm-danger);
+    border-color: #fecaca;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-wrapper .hapus-pos:hover {
+    background: var(--rm-danger-bg);
+    color: var(--rm-danger);
+    border-color: var(--rm-danger);
+}
+
+/* Tombol aksi kecil di dalam tabel */
+.admin-btn-sm {
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    border-radius: 6px !important;
+}
+
+.admin-wrapper .btn.pesan.admin-btn-sm {
+    background: var(--rm-accent);
+    color: #ffffff;
+}
+
+.admin-wrapper .btn.katalog.admin-btn-sm {
+    background: #ffffff;
+    color: var(--rm-text);
+    border-color: var(--rm-line);
+}
+
+.admin-wrapper .hapus-pos.admin-btn-sm {
+    background: #ffffff;
+    color: var(--rm-danger);
+    border-color: #fecaca;
+}
+
+.admin-login-box .btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--rm-accent);
+    color: #ffffff;
+}
+
+.admin-login-box .btn:hover {
+    background: var(--rm-accent-dark);
+}
+
+/* ---------- Elemen bantu ---------- */
+.admin-table-wrapper {
+    overflow-x: auto;
+    margin-top: 14px;
+}
+
+.admin-thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--rm-line);
+    background: #fff;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.admin-cell-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.admin-cell-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.hint-key-suffix {
+    color: var(--rm-muted);
+    font-size: 12px;
+}
+
+.admin-empty {
+    text-align: center;
+    padding: 38px 16px;
+    color: var(--rm-muted);
+}
+
+.admin-empty i {
+    font-size: 30px;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+/* ---------- Halaman login ---------- */
+.admin-login-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: var(--rm-sidebar-bg2);
+}
+
+.admin-login-box {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.admin-login-box .logo {
+    width: 120px;
+    margin: 0 auto 14px;
+    display: block;
+}
+
+.admin-login-box h1 {
+    font-size: 21px;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 0 4px;
+    color: var(--rm-text);
+}
+
+.admin-login-box .tagline {
+    text-align: center;
+    color: var(--rm-muted);
+    font-size: 13.5px;
+    margin: 0 0 22px;
+}
+
+.admin-login-box .form-group {
+    margin-bottom: 14px;
+}
+
+.admin-login-box .form-group label {
+    display: block;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--rm-text);
+    margin-bottom: 5px;
+}
+
+.admin-login-box input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--rm-line);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.admin-login-box input:focus {
+    border-color: var(--rm-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.admin-login-note {
+    font-size: 12px;
+    color: #9ca3af;
+    text-align: center;
+    margin-top: 16px;
+}
+
+/* ---------- Fokus keyboard ---------- */
+.admin-wrapper a:focus-visible,
+.admin-wrapper button:focus-visible {
+    outline: 2px solid var(--rm-accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Responsif ---------- */
+@media (min-width: 981px) {
+    .admin-menu-toggle {
+        display: none !important;
+    }
+}
+
+@media (max-width: 980px) {
+    .admin-wrapper {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 268px;
+        max-width: 84vw;
+        height: 100vh;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+    }
+
+    body.admin-sidebar-open .admin-sidebar {
+        transform: translateX(0);
+    }
+
+    .admin-main {
+        width: 100%;
+        flex: none;
+    }
+
+    .admin-menu-toggle {
+        display: inline-flex;
+    }
+
+    .admin-content {
+        padding: 16px;
+    }
+
+    .admin-topbar {
+        padding: 10px 14px;
+    }
+
+    .admin-topbar .user {
+        font-size: 12px;
+    }
+
+    /* Lapisan gelap di belakang sidebar mobile */
+    body.admin-sidebar-open::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.45);
+        z-index: 25;
+    }
+}
+
+@media (max-width: 640px) {
+    .admin-stat .value {
+        font-size: 22px;
+    }
+
+    .admin-filter-input {
+        max-width: none;
+        flex: 1 1 100%;
+    }
+
+    .admin-filter-form {
+        gap: 8px;
+    }
+
+    .admin-alert {
+        font-size: 13px;
+    }
+
+    .admin-card {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-wrapper * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

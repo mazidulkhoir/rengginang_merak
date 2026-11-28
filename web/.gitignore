@@ -1,0 +1,30 @@
+# ---------- Git Ignore untuk rengginang_merak ----------
+# File konfigurasi lokal - JANGKA DAH DICOMMIT
+/config/koneksi.local.php
+!.env.example
+
+# File environment variable - SELURUHNYA DIGABUNG KE GIT
+# Semua file .env diabaikan, KECuali .env.example yang harus dijaga (bukti praktik baik)
+.env
+.env.local
+.env.production
+.env.development
+.env.testing
+
+# .env.example harus TERAMAT terlacak Git (tidak diabaikan)
+!.env.example
+
+# File backup database dan hasil export
+*.sql.bak
+backup/
+config/koneksi.php.backup
+
+# File suai-sua editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# File pengenerate kunci/formulir
+admin/setup_admin.php
+setup_admin.php

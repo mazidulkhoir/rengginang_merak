@@ -1,4 +1,12 @@
-ipope<?php
+<?php
+require_once __DIR__ . '/admin/auth.php';
+
+// Halaman internal: wajib sesi admin (RMAdminSession).
+if (!admin_sudah_masuk()) {
+    header('Location: admin/login.php');
+    exit;
+}
+
 require_once __DIR__ . '/config/koneksi.php';
 
 $filter = isset($_GET['filter']) ? $_GET['filter'] : 'hari_ini';
@@ -256,8 +264,7 @@ Data laba rugi, HPP, dan biaya operasional tidak tersedia karena data biaya belu
 
 <div class="subnav">
 <a href="inventory.php">Inventory</a> &middot;
-<a href="katalog.php">Katalog</a> &middot;
-<a href="pos.php">POS</a>
+<a href="katalog.php">Katalog</a>
 </div>
 <footer>© 2026 Rengginang Merak</footer>
 </div>
